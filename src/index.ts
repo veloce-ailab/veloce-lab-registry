@@ -181,12 +181,8 @@ export default {
       if (!rawName) {
         return jsonResponse({ error: "package name required" }, { status: 400 });
       }
-      const index = await loadIndex(env, ctx);
-      const found = index.packages.find((p) => p.name === rawName);
-      if (found) {
-        return jsonResponse(found, { cacheControl });
-      }
-      // Fallback: live lookup from npm for newly published packages not yet in index
+      // Search summaries omit custom metadata and dependencies. Fetch the full
+      // manifest only for this package, without rebuilding the entire index.
       const live = await fetchSinglePackage(rawName, env.NPM_REGISTRY || undefined);
       if (!live) {
         return jsonResponse({ error: "package not found" }, { status: 404 });
