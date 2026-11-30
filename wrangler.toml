@@ -1,0 +1,23 @@
+name = "veloce-lab-registry"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+workers_dev = true
+
+[vars]
+NPM_REGISTRY = "https://registry.npmjs.org"
+INDEX_CACHE_TTL = "300"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Bind custom domain in Cloudflare Dashboard or uncomment below:
+# routes = [
+#   { pattern = "registry.veloce.flweb.cn", custom_domain = true }
+# ]
+
+# Optional KV namespace for persistent index storage across edge PoPs.
+# Create with: npx wrangler kv namespace create REGISTRY_KV
+# Without KV, the worker automatically falls back to Cloudflare Cache API + on-demand sync.
+# [[kv_namespaces]]
+# binding = "REGISTRY_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
